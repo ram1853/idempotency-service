@@ -20,7 +20,7 @@ public abstract class IntegrationTest {
 
     @DynamicPropertySource
     static void configureRedis(DynamicPropertyRegistry registry) {
-
+        // Below properties override the ones in application.yaml
         registry.add("spring.data.redis.host", VALKEY::getHost);
 
         registry.add("spring.data.redis.port",
