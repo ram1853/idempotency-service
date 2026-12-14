@@ -36,6 +36,7 @@ public class ApiGwHandlerIntegrationTest extends IntegrationTest{
                 handler.apply(request).block();
 
         assertEquals(200, response.getStatusCode());
+        System.out.println("Reserve response: " + response.getBody());
 
         System.out.println("Valkey running before complete: "
                 + VALKEY.isRunning());
@@ -48,6 +49,7 @@ public class ApiGwHandlerIntegrationTest extends IntegrationTest{
 
         assertEquals(200, completeResponse.getStatusCode());
         assertTrue(VALKEY.isRunning());
+        System.out.println("Complete response: " + completeResponse.getBody());
 
         System.out.println("Valkey running after complete: "
                 + VALKEY.isRunning());
