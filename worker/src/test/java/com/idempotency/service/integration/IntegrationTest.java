@@ -26,6 +26,8 @@ public abstract class IntegrationTest {
         registry.add("spring.data.redis.port",
                 () -> VALKEY.getMappedPort(6379));
 
+        registry.add("spring.data.redis.ssl.enabled", () -> false);
+
         registry.add("cache_ttl_seconds", () -> "300");
     }
 }
