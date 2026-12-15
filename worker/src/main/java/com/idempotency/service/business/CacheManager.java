@@ -1,5 +1,6 @@
 package com.idempotency.service.business;
 
+import com.idempotency.service.common.config.RequestState;
 import com.idempotency.service.common.dto.CacheResponse;
 import com.idempotency.service.common.exception.BadRequestException;
 import com.idempotency.service.common.exception.CacheException;
@@ -42,17 +43,17 @@ public class CacheManager {
                 )
                 .next()
                 .flatMap(result -> {
-                    switch (result) {
-                        case "PROCEED":
-                            return Mono.just(new CacheResponse(key, "PROCEED"));
+                    switch (RequestState.valueOf(result)) {
+                        case PROCEED:
+                            return Mono.just(new CacheResponse(key, RequestState.PROCEED.name()));
 
-                        case "IN_PROGRESS":
-                            return Mono.just(new CacheResponse(key, "IN_PROGRESS"));
+                        case IN_PROGRESS:
+                            return Mono.just(new CacheResponse(key, RequestState.IN_PROGRESS.name()));
 
-                        case "COMPLETED":
-                            return Mono.just(new CacheResponse(key, "COMPLETED"));
+                        case COMPLETED:
+                            return Mono.just(new CacheResponse(key, RequestState.COMPLETED.name()));
 
-                        case "HASH_MISMATCH":
+                        case HASH_MISMATCH:
                             return Mono.error(new BadRequestException("Same Idempotency-Key with different body received"));
 
                         default:
@@ -76,14 +77,14 @@ public class CacheManager {
                 )
                 .next()
                 .flatMap(result -> {
-                    switch (result) {
-                        case "COMPLETED":
-                            return Mono.just(new CacheResponse(key, "COMPLETED"));
+                    switch (RequestState.valueOf(result)) {
+                        case COMPLETED:
+                            return Mono.just(new CacheResponse(key, RequestState.COMPLETED.name()));
 
-                        case "NOT_FOUND":
+                        case NOT_FOUND:
                             return Mono.error(new BadRequestException("Key not found, Either reserve not called or key expired"));
 
-                        case "HASH_MISMATCH":
+                        case HASH_MISMATCH:
                             return Mono.error(new BadRequestException("Same Idempotency-Key with different body received"));
 
                         default:

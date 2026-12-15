@@ -19,6 +19,7 @@ import reactor.core.publisher.Mono;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Map;
@@ -94,7 +95,7 @@ class ApiGwHandlerTest {
         apiGatewayProxyRequestEvent.setHeaders(Map.of("Idempotency-Key", "123"));
         apiGatewayProxyRequestEvent.setResource("/idempotency/reserve");
         apiGatewayProxyRequestEvent.setBody("test-body");
-        Mockito.when(cacheManager.reserveRequest(Mockito.any(), Mockito.any()))
+        when(cacheManager.reserveRequest(Mockito.any(), Mockito.any()))
                 .thenReturn(Mono.error(new CacheException("Error updating cache")));
 
         //Act
