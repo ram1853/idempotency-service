@@ -5,5 +5,6 @@ public enum RequestState {
     IN_PROGRESS,
     COMPLETED,
     HASH_MISMATCH,
-    NOT_FOUND
+    NOT_FOUND,
+    INVALID_STATE
 }
